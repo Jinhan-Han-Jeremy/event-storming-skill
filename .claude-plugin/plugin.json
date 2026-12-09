@@ -1,6 +1,6 @@
 {
   "name": "event-storming",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Text-based Event Storming for any software project. Fills information gaps with targeted questions, maps the business flow as tables, and surfaces missing pieces, rule conflicts, future risks, a required feature list, and an estimated domain directory layout. Ships with English and Korean skills.",
   "author": {
     "name": "Jinhan Han (pathcraft - Path Creator)",

@@ -4,7 +4,7 @@ description: "Use when the user describes a project and wants it analyzed with a
 license: MIT
 metadata:
   author: "Jinhan Han (pathcraft - Path Creator)"
-  version: "1.0.0"
+  version: "1.1.0"
   language: "en"
 ---
 
@@ -256,6 +256,15 @@ The row below is a placeholder showing what goes into each cell. The actual tabl
 - Prefix cells without a basis in the input with `(Assumption)`.
 - Below the table, write one line each: domains that differ from the rule groups and why, and places where two domains jointly keep the same rule (if any).
 
+### Confirmed Aggregate Table (ref: 2-9 rule groups, 3-2 states, Step 4 features, Step 5 domains)
+- **Inclusion filter**: Create an aggregate only if ① it receives a state-changing command in the flow table, ② it enforces at least 1 invariant (guaranteed rule) on its own, and ③ it is grounded in earlier tables (rule groups/domains). Exclude read-only views, notifications, logs, and external services.
+- **Causality & boundary rules**: Own only data and resources sharing the root's lifecycle and single-transaction consistency; reference other aggregates by ID only and connect state changes via events. If `Commands received → Events emitted` breaks causality in the flow table, merge or split boundaries.
+- If a cell has no relevant or only weakly related information, do not force it—write `-`.
+
+| Aggregate name | Commands received | Events emitted | Event rules | Requirements | Owning domain | Data held | Owned resources |
+|---|---|---|---|---|---|---|---|
+| Root name | State-changing requests | Events produced by commands | Invariants & auto rules | Features/issues satisfied (Step 4) | Step 5 directory path | Root-lifecycle attributes, states, ref IDs | Sub-entities or external resources owned |
+
 ---
 
 ## Step 6. Self-Check Before Output
@@ -273,8 +282,9 @@ The row below is a placeholder showing what goes into each cell. The actual tabl
 - [ ] Every issue is a basis in the feature table or listed under "Decisions that are not features"
 - [ ] Every representative-flow action in the flow table appears in some domain's "Requests received"
 - [ ] Directory names follow the naming rules (lowercase English singular, kebab-case, no forbidden names, at most 2 levels)
+- [ ] Every aggregate has invariants, state-changing commands, and prior-step evidence; weak cells use `-`; other aggregates are referenced by ID only
 - [ ] No names or content from the examples leaked into the result
-- [ ] Apart from directory names, only the words defined in [Terms] were used, without jargon
+- [ ] Apart from directory and aggregate tables, only the words defined in [Terms] were used, without jargon
 
 If any item fails, fix it before output.
 
@@ -285,4 +295,5 @@ If any item fails, fix it before output.
 4. Issue table (Step 3): sorted by impact grade, with the count per category below it
 5. Required feature table and decisions that are not features (Step 4)
 6. The 3 questions to confirm first
-7. Estimated domain directory table (Step 5): output last
+7. Estimated domain directory table (Step 5)
+8. Confirmed aggregate table (Step 5 wrap-up): output last
