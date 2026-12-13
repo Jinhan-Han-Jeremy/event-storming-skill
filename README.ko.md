@@ -1,17 +1,20 @@
 # Event Storming for Claude (이벤트 스토밍)
 
-[English README](README.md)
+[English](README.md) | **한국어** | [简体中文](README.zh.md) | [繁體中文（台灣）](README.zh-TW.md) | [日本語](README.ja.md)
 
 설명한 프로젝트를 **텍스트 이벤트 스토밍**으로 분석하는 Claude 플러그인이자 오픈 **Agent Skill (`SKILL.md`)**입니다. **Claude, GPT(Codex / ChatGPT), Gemini, Qwen**에서 모두 사용할 수 있습니다. 포스트잇 그림을 그리는 대신, AI가 빠진 정보를 질문으로 채우고 업무에서 일어나는 일을 시간순으로 정리한 뒤, 누락·규칙 간 모순·앞으로 생길 문제를 체계적으로 찾아 표로 정리합니다. 마지막에는 실제 개발에 쓸 추정 도메인 디렉토리 표와 애그리거트 확정 표까지 만들어 줍니다.
 
 ## 스킬
 
-| 스킬 | 언어 | 사용 시점 |
+| 스킬 | 언어 / 스타일 | 사용 시점 |
 |---|---|---|
-| `event-storming` | 영어 | 영어로 프로젝트를 설명할 때 |
+| `event-storming` | 영어 (English) | 영어로 프로젝트를 설명할 때 |
 | `event-storming-ko` | 한국어 | 한국어로 프로젝트를 설명할 때 |
+| `event-storming-zh` | 중국어 간체 (简体中文 · 중국 본토 개발자 스타일) | 중국어 간체로 설명할 때 |
+| `event-storming-zh-tw` | 중국어 번체 (繁體中文 · 대만 개발자 스타일) | 대만 번체로 설명할 때 |
+| `event-storming-ja` | 일본어 (日本語 · 일본 개발자 스타일) | 일본어로 설명할 때 |
 
-두 스킬은 같은 절차로 같은 표를 만들며, 언어만 다릅니다.
+다섯 스킬은 같은 6단계 절차로 같은 표를 만들며, 각 언어권 개발자 표현에 맞춰 현지화되어 있습니다.
 
 ## 결과물
 
@@ -55,11 +58,14 @@ npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent qwen-code
 # 원하는 언어 스킬만 전역(-g) 설치
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming -g
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ko -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-zh -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-zh-tw -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ja -g
 ```
 
 ### 3. Git으로 직접 설치 (에이전트별 폴더 복사)
 
-저장소를 클론한 뒤 `skills/event-storming` 또는 `skills/event-storming-ko` 폴더를 아래 경로에 복사합니다.
+저장소를 클론한 뒤 `skills/` 아래 원하는 언어 폴더를 아래 경로에 복사합니다.
 
 ```bash
 git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
@@ -74,7 +80,7 @@ git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 
 ### 4. 웹 채팅 서비스 (Claude.ai, ChatGPT, Gemini, Qwen Chat)
 
-CLI 없이 웹에서도 `skills/event-storming-ko/SKILL.md`(한국어) 또는 `skills/event-storming/SKILL.md`(영어) 파일을 바로 쓸 수 있습니다.
+CLI 없이 웹에서도 `skills/event-storming-ko/SKILL.md`(또는 영어·중국어·대만어·일본어 파일)를 바로 쓸 수 있습니다.
 
 - **Claude.ai:** **프로젝트(Projects)**를 만들고 `SKILL.md`를 프로젝트 지식에 업로드하거나 지침에 붙여 넣습니다.
 - **ChatGPT (GPT):** **Custom GPT** 또는 **프로젝트** 지침에 `SKILL.md`를 붙여 넣거나 대화에 파일로 첨부합니다.

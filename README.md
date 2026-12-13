@@ -1,17 +1,20 @@
 # Event Storming for Claude
 
-[한국어 README](README.ko.md)
+**English** | [한국어](README.ko.md) | [简体中文](README.zh.md) | [繁體中文（台灣）](README.zh-TW.md) | [日本語](README.ja.md)
 
 A Claude plugin and open **Agent Skill** (`SKILL.md`) that runs a **text-based Event Storming** session on any software project you describe—compatible with **Claude**, **GPT (Codex / ChatGPT)**, **Gemini**, and **Qwen**. Instead of drawing sticky-note diagrams, the AI asks for the information that is missing, lays out what happens in your business in time order, and then systematically hunts for gaps, conflicting rules, and risks that will hurt you later. The result is a set of tables you can hand straight to a planning or development team, ending with an estimated domain directory layout and a confirmed aggregate table.
 
 ## Skills
 
-| Skill | Language | Use when |
+| Skill | Language / Style | Use when |
 |---|---|---|
 | `event-storming` | English | You describe your project in English |
 | `event-storming-ko` | Korean (한국어) | You describe your project in Korean |
+| `event-storming-zh` | Simplified Chinese (简体中文 · Mainland China dev style) | You describe your project in Simplified Chinese |
+| `event-storming-zh-tw` | Traditional Chinese (繁體中文 · Taiwan dev style) | You describe your project in Traditional Chinese |
+| `event-storming-ja` | Japanese (日本語 · Japanese dev style) | You describe your project in Japanese |
 
-Both skills follow the same procedure and produce the same tables; only the language differs.
+All five skills follow the same 6-step procedure and produce the same tables, localized to each developer community's natural phrasing.
 
 ## What you get
 
@@ -62,11 +65,14 @@ npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent qwen-code
 # Install only one language skill (add -g for global install)
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming -g
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ko -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-zh -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-zh-tw -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ja -g
 ```
 
 ### 3. Manual Install with Git (by Agent Folder)
 
-Clone the repository and copy `skills/event-storming` and/or `skills/event-storming-ko` into your agent's skills folder:
+Clone the repository and copy the desired language folder(s) under `skills/` into your agent's skills folder:
 
 ```bash
 git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
@@ -81,7 +87,7 @@ git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 
 ### 4. Web Chat Apps (Claude.ai, ChatGPT, Gemini, Qwen Chat)
 
-You can also use the skills without any CLI by loading `skills/event-storming/SKILL.md` (English) or `skills/event-storming-ko/SKILL.md` (Korean):
+You can also use the skills without any CLI by loading `skills/event-storming/SKILL.md` (or the `-ko`, `-zh`, `-zh-tw`, `-ja` version):
 
 - **Claude.ai:** Create a **Project** and upload `SKILL.md` to Project Knowledge (or paste it into Project Instructions).
 - **ChatGPT (GPT):** Create a **Custom GPT** or **Project**, paste `SKILL.md` into Instructions, or attach it to a chat.

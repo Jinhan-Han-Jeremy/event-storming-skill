@@ -1,10 +1,10 @@
 ---
 name: event-storming
-description: "Use when the user describes a project and wants it analyzed with a text-based Event Storming session: fill in missing information through targeted questions, map the flow as tables, then surface gaps, conflicts between rules, future risks, a required feature list, and an estimated domain directory layout for development. Use for English requests; for Korean requests use the event-storming-ko skill."
+description: "Use when the user describes a project and wants it analyzed with a text-based Event Storming session: fill in missing information through targeted questions, map the flow as tables, then surface gaps, conflicts between rules, future risks, a required feature list, an estimated domain directory layout, and a confirmed aggregate table. Use for English requests; for Korean, Simplified Chinese, Traditional Chinese (Taiwan), or Japanese use event-storming-ko, event-storming-zh, event-storming-zh-tw, or event-storming-ja."
 license: MIT
 metadata:
   author: "Jinhan Han (pathcraft - Path Creator)"
-  version: "1.1.0"
+  version: "1.2.0"
   language: "en"
 ---
 

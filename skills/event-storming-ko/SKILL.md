@@ -4,7 +4,7 @@ description: "프로젝트를 설명받아 질문으로 빈 정보를 채운 뒤
 license: MIT
 metadata:
   author: "Jinhan Han (pathcraft - Path Creator)"
-  version: "1.1.0"
+  version: "1.2.0"
   language: "ko"
 ---
 
