@@ -2,7 +2,7 @@
 
 [English README](README.md)
 
-설명한 프로젝트를 **텍스트 이벤트 스토밍**으로 분석하는 Claude 플러그인입니다. 포스트잇 그림을 그리는 대신, Claude가 빠진 정보를 질문으로 채우고, 업무에서 일어나는 일을 시간순으로 정리한 뒤, 누락·규칙 간 모순·앞으로 생길 문제를 체계적으로 찾아 표로 정리합니다. 마지막에는 실제 개발에 쓸 추정 도메인 디렉토리 표까지 만들어 줍니다.
+설명한 프로젝트를 **텍스트 이벤트 스토밍**으로 분석하는 Claude 플러그인이자 오픈 **Agent Skill (`SKILL.md`)**입니다. **Claude, GPT(Codex / ChatGPT), Gemini, Qwen**에서 모두 사용할 수 있습니다. 포스트잇 그림을 그리는 대신, AI가 빠진 정보를 질문으로 채우고 업무에서 일어나는 일을 시간순으로 정리한 뒤, 누락·규칙 간 모순·앞으로 생길 문제를 체계적으로 찾아 표로 정리합니다. 마지막에는 실제 개발에 쓸 추정 도메인 디렉토리 표와 애그리거트 확정 표까지 만들어 줍니다.
 
 ## 스킬
 
@@ -23,8 +23,11 @@
 6. **필요 기능 표**: 이미 있는 기능과 새로 필요한 기능, 먼저 정해야 할 결정 사항
 7. **가장 먼저 확인해야 할 질문 3개**
 8. **추정 도메인 디렉토리 표**: 영문 디렉토리 이름, 받는 요청, 지키는 규칙, 함께 일하는 도메인
+9. **애그리거트 확정 표**: 상태 변경 명령·불변식·앞 단계 근거가 있는 애그리거트만 선별해 명령, 이벤트, 규칙, 요구사항, 보유 데이터, 소유 자원 정리
 
 ## 설치
+
+### 1. Claude (Claude Code & 공식 디렉토리)
 
 **Claude 플러그인 디렉토리에서** (등록 후): `event-storming`을 검색해 설치합니다.
 
@@ -35,14 +38,61 @@
 /plugin install event-storming@pathcraft
 ```
 
+### 2. 멀티 에이전트 CLI (`npx skills` — Claude, GPT/Codex, Gemini, Qwen)
+
+두 스킬은 표준 `SKILL.md` 규격을 따르므로 `npx` 한 줄로 각 CLI 에이전트에 설치할 수 있습니다.
+
+```bash
+# 현재 프로젝트에서 감지된 에이전트에 영문·한국어 스킬 모두 설치
+npx skills add Jinhan-Han-Jeremy/event-storming-skill
+
+# 특정 에이전트만 지정해서 설치
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent claude-code
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent codex
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent gemini-cli
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent qwen-code
+
+# 원하는 언어 스킬만 전역(-g) 설치
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ko -g
+```
+
+### 3. Git으로 직접 설치 (에이전트별 폴더 복사)
+
+저장소를 클론한 뒤 `skills/event-storming` 또는 `skills/event-storming-ko` 폴더를 아래 경로에 복사합니다.
+
+```bash
+git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
+```
+
+| 도구 / 모델 | 프로젝트 폴더 | 전역(사용자) 폴더 |
+|---|---|---|
+| **Claude Code** | `.claude/skills/` | `~/.claude/skills/` |
+| **GPT (Codex CLI)** | `.agents/skills/` | `~/.codex/skills/` (또는 `~/.agents/skills/`) |
+| **Gemini (Gemini CLI)** | `.gemini/skills/` (또는 `.agents/skills/`) | `~/.gemini/skills/` (또는 `~/.agents/skills/`) |
+| **Qwen (Qwen Code)** | `.qwen/skills/` (또는 `.agents/skills/`) | `~/.qwen/skills/` |
+
+### 4. 웹 채팅 서비스 (Claude.ai, ChatGPT, Gemini, Qwen Chat)
+
+CLI 없이 웹에서도 `skills/event-storming-ko/SKILL.md`(한국어) 또는 `skills/event-storming/SKILL.md`(영어) 파일을 바로 쓸 수 있습니다.
+
+- **Claude.ai:** **프로젝트(Projects)**를 만들고 `SKILL.md`를 프로젝트 지식에 업로드하거나 지침에 붙여 넣습니다.
+- **ChatGPT (GPT):** **Custom GPT** 또는 **프로젝트** 지침에 `SKILL.md`를 붙여 넣거나 대화에 파일로 첨부합니다.
+- **Gemini:** **Gem**을 만들어 지침에 `SKILL.md` 내용을 붙여 넣거나 대화에 첨부합니다.
+- **Qwen Chat:** 대화에 `SKILL.md` 파일을 첨부하거나 시스템 프롬프트/맞춤 지침에 붙여 넣습니다.
+
 ## 사용법
+
+스킬을 설치하거나 불러온 상태에서 프로젝트를 설명하고 이벤트 스토밍을 요청합니다.
 
 ```text
 내 프로젝트로 이벤트 스토밍 해줘: 동네 빵집이 당일 구운 빵을 근처 손님에게 파는
 마켓플레이스이고, 직접 픽업이나 퀵 배송을 지원해.
 ```
 
-Claude가 이미 아는 내용은 채우고 빈 항목만 한 번에 질문합니다. "알아서 진행"이라고 답하면 `(가정)`을 표시하고 진행합니다.
+- **CLI 에이전트 (Claude Code, Codex, Gemini CLI, Qwen Code):** 위처럼 요청하면 자동으로 스킬이 실행되며, 필요하면 `/event-storming-ko` 또는 "event-storming-ko 스킬로 진행해줘"처럼 직접 지정할 수 있습니다.
+- **웹 채팅 (Claude.ai, ChatGPT, Gemini, Qwen):** `SKILL.md`를 지침에 넣거나 첨부한 상태에서 프로젝트 설명을 입력하면 됩니다.
+- AI가 이미 아는 내용은 채우고 빈 항목만 한 번에 질문한 뒤 9가지 결과물을 순서대로 출력합니다. `"알아서 진행"`이라고 답하면 `(가정)` 표시와 함께 바로 진행합니다.
 
 ## 개인정보
 

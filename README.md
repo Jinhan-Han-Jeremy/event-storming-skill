@@ -2,7 +2,7 @@
 
 [한국어 README](README.ko.md)
 
-A Claude plugin that runs a **text-based Event Storming** session on any software project you describe. Instead of drawing sticky-note diagrams, Claude asks for the information that is missing, lays out what happens in your business in time order, and then systematically hunts for gaps, conflicting rules, and risks that will hurt you later. The result is a set of tables you can hand straight to a planning or development team, ending with an estimated domain directory layout for your codebase.
+A Claude plugin and open **Agent Skill** (`SKILL.md`) that runs a **text-based Event Storming** session on any software project you describe—compatible with **Claude**, **GPT (Codex / ChatGPT)**, **Gemini**, and **Qwen**. Instead of drawing sticky-note diagrams, the AI asks for the information that is missing, lays out what happens in your business in time order, and then systematically hunts for gaps, conflicting rules, and risks that will hurt you later. The result is a set of tables you can hand straight to a planning or development team, ending with an estimated domain directory layout and a confirmed aggregate table.
 
 ## Skills
 
@@ -23,8 +23,11 @@ Both skills follow the same procedure and produce the same tables; only the lang
 6. **Required feature table** – existing features versus newly required ones, plus policy decisions that must be made first.
 7. **Top 3 questions** to confirm before anything else.
 8. **Estimated domain directory table** – English directory names, the requests each domain receives, the rules it keeps, and who it collaborates with.
+9. **Confirmed aggregate table** – only aggregates backed by state-changing commands, invariants, and prior steps, with commands, emitted events, rules, requirements, data, and owned resources.
 
 ## Installation
+
+### 1. Claude (Claude Code & Plugin Directory)
 
 **From the Claude plugin directory** (once listed): search for `event-storming` and install it.
 
@@ -42,16 +45,61 @@ claude --plugin-dir .
 claude plugin validate .
 ```
 
+### 2. Multi-Agent CLI (`npx skills` — Claude, GPT/Codex, Gemini, Qwen)
+
+Both skills follow the open `SKILL.md` standard, so you can install them into any supported coding agent with `npx`:
+
+```bash
+# Install for all detected agents in the current project
+npx skills add Jinhan-Han-Jeremy/event-storming-skill
+
+# Target a specific agent
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent claude-code
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent codex
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent gemini-cli
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent qwen-code
+
+# Install only one language skill (add -g for global install)
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ko -g
+```
+
+### 3. Manual Install with Git (by Agent Folder)
+
+Clone the repository and copy `skills/event-storming` and/or `skills/event-storming-ko` into your agent's skills folder:
+
+```bash
+git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
+```
+
+| Tool / Model | Project-level folder | Global (user-level) folder |
+|---|---|---|
+| **Claude Code** | `.claude/skills/` | `~/.claude/skills/` |
+| **GPT (Codex CLI)** | `.agents/skills/` | `~/.codex/skills/` (or `~/.agents/skills/`) |
+| **Gemini (Gemini CLI)** | `.gemini/skills/` (or `.agents/skills/`) | `~/.gemini/skills/` (or `~/.agents/skills/`) |
+| **Qwen (Qwen Code)** | `.qwen/skills/` (or `.agents/skills/`) | `~/.qwen/skills/` |
+
+### 4. Web Chat Apps (Claude.ai, ChatGPT, Gemini, Qwen Chat)
+
+You can also use the skills without any CLI by loading `skills/event-storming/SKILL.md` (English) or `skills/event-storming-ko/SKILL.md` (Korean):
+
+- **Claude.ai:** Create a **Project** and upload `SKILL.md` to Project Knowledge (or paste it into Project Instructions).
+- **ChatGPT (GPT):** Create a **Custom GPT** or **Project**, paste `SKILL.md` into Instructions, or attach it to a chat.
+- **Gemini:** Create a **Gem** and paste `SKILL.md` into the Gem instructions (or attach it in chat).
+- **Qwen Chat:** Attach `SKILL.md` to the conversation or paste its contents into the system prompt / custom instructions.
+
 ## Usage
 
-Describe your project and ask for an Event Storming session, for example:
+In any CLI agent or web chat where the skill is loaded, describe your project and ask for an Event Storming session:
 
 ```text
 Run an event storming session on my project: a marketplace where local bakers
 sell same-day bread to nearby customers, with pickup or courier delivery.
 ```
 
-Claude fills in what it already knows, asks only the missing questions in one batch, and then produces the tables above. Reply "just go ahead" to let Claude proceed with clearly marked assumptions.
+- **CLI agents (Claude Code, Codex, Gemini CLI, Qwen Code):** The skill triggers automatically from your prompt, or you can invoke it explicitly (e.g., `/event-storming` or "use the event-storming skill").
+- **Web chats (Claude.ai, ChatGPT, Gemini, Qwen):** Send your project description directly after attaching or configuring `SKILL.md`.
+- The AI fills in what it already knows, asks only the missing questions in one batch, and then produces all 9 outputs in order. Reply `"just go ahead"` to proceed with clearly marked `(Assumption)` values.
 
 ## Privacy
 
