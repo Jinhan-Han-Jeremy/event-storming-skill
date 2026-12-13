@@ -2,7 +2,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | **简体中文** | [繁體中文（台灣）](README.zh-TW.md) | [日本語](README.ja.md)
 
-一款面向 **Claude** 与开放 **Agent Skill (`SKILL.md`)** 生态的**文本事件风暴**技能，可在 **Claude、GPT（Codex / ChatGPT）、Gemini、Qwen** 中通用。无需画便利贴白板，AI 会先用精准问卷补齐缺失信息，再按时间顺序梳理业务事件，系统排查遗漏、规则冲突与上线隐患，最后直接输出可落地的需求功能表、预估领域目录表与聚合确认表。
+一款面向 **Claude** 与开放 **Agent Skill (`SKILL.md`)** 生态的**文本事件风暴**技能，可在 **Claude、GPT（Codex / ChatGPT）、Gemini、Meta Muse** 中通用。无需画便利贴白板，AI 会先用精准问卷补齐缺失信息，再按时间顺序梳理业务事件，系统排查遗漏、规则冲突与上线隐患，最后直接输出可落地的需求功能表、预估领域目录表与聚合确认表。
 
 ## 包含的技能
 
@@ -41,19 +41,23 @@
 /plugin install event-storming@pathcraft
 ```
 
-### 2. 多 Agent CLI（`npx skills` — Claude、GPT/Codex、Gemini、Qwen）
+### 2. 多 Agent CLI（`npx skills` & `muse skills` — Claude、GPT/Codex、Gemini、Meta Muse）
 
-所有技能均符合开放 `SKILL.md` 规范，可通过 `npx` 一键安装到主流编程 Agent：
+所有技能均符合开放 `SKILL.md` 规范，可快速安装到主流编程 Agent：
 
 ```bash
-# 安装全部语言技能到当前项目
+# 安装全部语言技能到当前项目（.agents/skills/）
 npx skills add Jinhan-Han-Jeremy/event-storming-skill
 
 # 指定目标 Agent 安装
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent claude-code
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent codex
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent gemini-cli
-npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent qwen-code
+
+# Meta Muse（Muse Code CLI）— 本地安装或从 Claude/Codex 导入
+git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
+muse skills install ./event-storming-skill/skills/event-storming-zh --scope user
+# 或：muse skills import --from claude
 
 # 仅安装简体中文技能（加 -g 为全局安装）
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-zh -g
@@ -72,16 +76,16 @@ git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 | **Claude Code** | `.claude/skills/` | `~/.claude/skills/` |
 | **GPT (Codex CLI)** | `.agents/skills/` | `~/.codex/skills/`（或 `~/.agents/skills/`） |
 | **Gemini (Gemini CLI)** | `.gemini/skills/`（或 `.agents/skills/`） | `~/.gemini/skills/`（或 `~/.agents/skills/`） |
-| **Qwen (Qwen Code)** | `.qwen/skills/`（或 `.agents/skills/`） | `~/.qwen/skills/` |
+| **Meta Muse (Muse Code)** | `.agents/skills/`（或 `.claude/skills/`） | `~/.config/muse/skills/`（或 `~/.agents/skills/`） |
 
-### 4. 网页端对话应用（Claude.ai、ChatGPT、Gemini、通义千问 / Qwen Chat）
+### 4. 网页端对话应用（Claude.ai、ChatGPT、Gemini、Meta Muse）
 
 无需安装 CLI，直接使用 `skills/event-storming-zh/SKILL.md` 即可：
 
 - **Claude.ai：** 新建 **Project**，将 `SKILL.md` 上传到 Project Knowledge 或粘贴进项目指令。
 - **ChatGPT (GPT)：** 在 **Custom GPT** 或 **Project** 指令中粘贴 `SKILL.md`，或在对话中作为附件上传。
 - **Gemini：** 新建 **Gem**，将 `SKILL.md` 粘贴进 Gem 指令（或在对话中直接上传）。
-- **Qwen Chat（通义千问）：** 在对话中上传 `SKILL.md` 文件，或将内容粘贴到系统提示词 / 自定义指令中。
+- **Meta Muse：** 在 Muse 对话框中粘贴 `SKILL.md` 内容，并提示：*“请记住这个技能，今后当我要求做事件风暴时按此执行。”*
 
 ## 使用示例
 

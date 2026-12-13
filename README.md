@@ -2,7 +2,7 @@
 
 **English** | [한국어](README.ko.md) | [简体中文](README.zh.md) | [繁體中文（台灣）](README.zh-TW.md) | [日本語](README.ja.md)
 
-A Claude plugin and open **Agent Skill** (`SKILL.md`) that runs a **text-based Event Storming** session on any software project you describe—compatible with **Claude**, **GPT (Codex / ChatGPT)**, **Gemini**, and **Qwen**. Instead of drawing sticky-note diagrams, the AI asks for the information that is missing, lays out what happens in your business in time order, and then systematically hunts for gaps, conflicting rules, and risks that will hurt you later. The result is a set of tables you can hand straight to a planning or development team, ending with an estimated domain directory layout and a confirmed aggregate table.
+A Claude plugin and open **Agent Skill** (`SKILL.md`) that runs a **text-based Event Storming** session on any software project you describe—compatible with **Claude**, **GPT (Codex / ChatGPT)**, **Gemini**, and **Meta Muse**. Instead of drawing sticky-note diagrams, the AI asks for the information that is missing, lays out what happens in your business in time order, and then systematically hunts for gaps, conflicting rules, and risks that will hurt you later. The result is a set of tables you can hand straight to a planning or development team, ending with an estimated domain directory layout and a confirmed aggregate table.
 
 ## Skills
 
@@ -48,19 +48,23 @@ claude --plugin-dir .
 claude plugin validate .
 ```
 
-### 2. Multi-Agent CLI (`npx skills` — Claude, GPT/Codex, Gemini, Qwen)
+### 2. Multi-Agent CLI (`npx skills` & `muse skills` — Claude, GPT/Codex, Gemini, Meta Muse)
 
-Both skills follow the open `SKILL.md` standard, so you can install them into any supported coding agent with `npx`:
+Both skills follow the open `SKILL.md` standard, so you can install them into any supported coding agent:
 
 ```bash
-# Install for all detected agents in the current project
+# Install for all detected agents in the current project (.agents/skills/)
 npx skills add Jinhan-Han-Jeremy/event-storming-skill
 
 # Target a specific agent
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent claude-code
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent codex
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent gemini-cli
-npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent qwen-code
+
+# Meta Muse (Muse Code CLI) — install locally or import from Claude/Codex
+git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
+muse skills install ./event-storming-skill/skills/event-storming --scope user
+# or: muse skills import --from claude
 
 # Install only one language skill (add -g for global install)
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming -g
@@ -83,16 +87,16 @@ git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 | **Claude Code** | `.claude/skills/` | `~/.claude/skills/` |
 | **GPT (Codex CLI)** | `.agents/skills/` | `~/.codex/skills/` (or `~/.agents/skills/`) |
 | **Gemini (Gemini CLI)** | `.gemini/skills/` (or `.agents/skills/`) | `~/.gemini/skills/` (or `~/.agents/skills/`) |
-| **Qwen (Qwen Code)** | `.qwen/skills/` (or `.agents/skills/`) | `~/.qwen/skills/` |
+| **Meta Muse (Muse Code)** | `.agents/skills/` (or `.claude/skills/`) | `~/.config/muse/skills/` (or `~/.agents/skills/`) |
 
-### 4. Web Chat Apps (Claude.ai, ChatGPT, Gemini, Qwen Chat)
+### 4. Web Chat Apps (Claude.ai, ChatGPT, Gemini, Meta Muse)
 
 You can also use the skills without any CLI by loading `skills/event-storming/SKILL.md` (or the `-ko`, `-zh`, `-zh-tw`, `-ja` version):
 
 - **Claude.ai:** Create a **Project** and upload `SKILL.md` to Project Knowledge (or paste it into Project Instructions).
 - **ChatGPT (GPT):** Create a **Custom GPT** or **Project**, paste `SKILL.md` into Instructions, or attach it to a chat.
 - **Gemini:** Create a **Gem** and paste `SKILL.md` into the Gem instructions (or attach it in chat).
-- **Qwen Chat:** Attach `SKILL.md` to the conversation or paste its contents into the system prompt / custom instructions.
+- **Meta Muse:** Paste `SKILL.md` into a Muse chat and tell it: *"Remember this skill and use it whenever I ask for Event Storming."*
 
 ## Usage
 
@@ -103,8 +107,8 @@ Run an event storming session on my project: a marketplace where local bakers
 sell same-day bread to nearby customers, with pickup or courier delivery.
 ```
 
-- **CLI agents (Claude Code, Codex, Gemini CLI, Qwen Code):** The skill triggers automatically from your prompt, or you can invoke it explicitly (e.g., `/event-storming` or "use the event-storming skill").
-- **Web chats (Claude.ai, ChatGPT, Gemini, Qwen):** Send your project description directly after attaching or configuring `SKILL.md`.
+- **CLI agents (Claude Code, Codex, Gemini CLI, Muse Code):** The skill triggers automatically from your prompt, or you can invoke it explicitly (e.g., `/event-storming` or "use the event-storming skill").
+- **Web chats (Claude.ai, ChatGPT, Gemini, Meta Muse):** Send your project description directly after attaching or configuring `SKILL.md`.
 - The AI fills in what it already knows, asks only the missing questions in one batch, and then produces all 9 outputs in order. Reply `"just go ahead"` to proceed with clearly marked `(Assumption)` values.
 
 ## Privacy
