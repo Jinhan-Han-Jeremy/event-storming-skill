@@ -6,6 +6,8 @@
 
 ## 스킬
 
+### 1. 이벤트 스토밍 (Event Storming · 텍스트판)
+
 | 스킬 | 언어 / 스타일 | 사용 시점 |
 |---|---|---|
 | `event-storming` | 영어 (English) | 영어로 프로젝트를 설명할 때 |
@@ -14,7 +16,19 @@
 | `event-storming-zh-tw` | 중국어 번체 (繁體中文 · 대만 개발자 스타일) | 대만 번체로 설명할 때 |
 | `event-storming-ja` | 일본어 (日本語 · 일본 개발자 스타일) | 일본어로 설명할 때 |
 
-다섯 스킬은 같은 6단계 절차로 같은 표를 만들며, 각 언어권 개발자 표현에 맞춰 현지화되어 있습니다.
+### 2. 스토리텔링 (Story Telling · 서사 아키텍트)
+
+흩어진 여러 현실 사건을 인지심리학의 이야기 문법(Story Grammar), 언어 충돌(Semantic Mismatch) 태깅, 얕은 신체 감각 총량제 기반의 5단계(Phase 1~5) 대화형 워크플로우로 구조화해 기술 에세이·회고록·피칭·소설의 마스터 플롯, 완성 본문, 인지 설계 감사 리포트를 작성합니다.
+
+| 스킬 | 언어 / 스타일 | 사용 시점 |
+|---|---|---|
+| `story-telling` | 영어 (English) | 영어로 사건들을 스토리로 엮을 때 |
+| `story-telling-ko` | 한국어 | 한국어로 사건들을 스토리로 엮을 때 |
+| `story-telling-zh` | 중국어 간체 (简体中文 · 중국 본토 스타일) | 중국어 간체로 스토리 설계 시 |
+| `story-telling-zh-tw` | 중국어 번체 (繁體中文 · 대만 스타일) | 대만 번체로 스토리 설계 시 |
+| `story-telling-ja` | 일본어 (日本語 · 일본 스타일) | 일본어로 스토리 설계 시 |
+
+각 스킬 군의 5개 언어판은 동일한 절차와 결과 구조를 따르며, 각 언어권 표현에 맞춰 자연스럽게 현지화되어 있습니다.
 
 ## 결과물
 
@@ -59,12 +73,10 @@ git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 muse skills install ./event-storming-skill/skills/event-storming-ko --scope user
 # 또는: muse skills import --from claude
 
-# 원하는 언어 스킬만 전역(-g) 설치
-npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming -g
+# 원하는 스킬만 전역(-g) 설치
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ko -g
-npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-zh -g
-npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-zh-tw -g
-npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ja -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill story-telling-ko -g
+# 다른 언어는 접미사를 -zh, -zh-tw, -ja 또는 생략(영문)으로 지정
 ```
 
 ### 3. Git으로 직접 설치 (에이전트별 폴더 복사)

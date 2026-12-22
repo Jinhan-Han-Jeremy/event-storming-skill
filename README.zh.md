@@ -6,6 +6,8 @@
 
 ## 包含的技能
 
+### 1. 事件风暴（Event Storming · 文本版）
+
 | 技能名称 | 语言风格 | 适用场景 |
 |---|---|---|
 | `event-storming` | English | 英文描述项目 |
@@ -14,7 +16,19 @@
 | `event-storming-zh-tw` | 繁體中文（台灣開發者風格） | 繁体中文描述项目 |
 | `event-storming-ja` | 日本語（日本のエンジニア向け） | 日文描述项目 |
 
-五套技能遵循同一套 6 步分析方法与输出结构，并针对各语言地区的工程表达习惯进行了本地化。
+### 2. 认知叙事（Story Telling · 首席叙事架构师）
+
+结合故事语法（Story Grammar）、语义错位（Semantic Mismatch）标注与克制的认知写作规则，按 5 个交互阶段（Phase 1~5）将零散事件重构成技术随笔、复盘、路演或小说的主线蓝图、成稿与认知设计审计报告。
+
+| 技能名称 | 语言风格 | 适用场景 |
+|---|---|---|
+| `story-telling` | English | 英文构建叙事 |
+| `story-telling-ko` | 한국어 | 韩文构建叙事 |
+| `story-telling-zh` | 简体中文（中国大陆风格） | 简体中文构建叙事 |
+| `story-telling-zh-tw` | 繁體中文（台灣風格） | 繁体中文构建叙事 |
+| `story-telling-ja` | 日本語（日本向け） | 日文构建叙事 |
+
+每套技能的五种语言版本均保持一致的结构与方法，并按各语言地区的表达习惯进行了本地化。
 
 ## 输出成果
 
@@ -61,6 +75,7 @@ muse skills install ./event-storming-skill/skills/event-storming-zh --scope user
 
 # 仅安装简体中文技能（加 -g 为全局安装）
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-zh -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill story-telling-zh -g
 ```
 
 ### 3. 通过 Git 手动安装（按 Agent 目录复制）

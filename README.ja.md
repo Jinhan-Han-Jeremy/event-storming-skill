@@ -6,6 +6,8 @@
 
 ## 収録スキル
 
+### 1. イベントストーミング（Event Storming・テキスト版）
+
 | スキル名 | 言語スタイル | 用途 |
 |---|---|---|
 | `event-storming` | English | 英語でプロジェクトを説明するとき |
@@ -14,7 +16,19 @@
 | `event-storming-zh-tw` | 繁體中文（台湾エンジニア向け） | 繁体字中国語で説明するとき |
 | `event-storming-ja` | 日本語（日本のエンジニア向け） | 日本語でプロジェクトを説明するとき |
 
-5つのスキルは共通の6ステップ手順・表構成を持ち、各言語圏の開発者向けに自然な表現へ最適化しています。
+### 2. ストーリーテリング（Story Telling・主席ナラティブ・アーキテクト）
+
+点在する複数の現実事象を、物語文法（Story Grammar）、意味衝突（Semantic Mismatch）タギング、浅い身体感覚の総量規制を備えた5段階（Phase 1〜5）の対話ワークフローで整理し、技術エッセイ・振り返り・ピッチ・小説のマスタープロット、完成本文、認知設計監査レポートを作成します。
+
+| スキル名 | 言語スタイル | 用途 |
+|---|---|---|
+| `story-telling` | English | 英語で出来事を物語に構成するとき |
+| `story-telling-ko` | 한국어 | 韓国語で出来事を物語に構成するとき |
+| `story-telling-zh` | 简体中文（中国本土向け） | 簡体字中国語で物語を構成するとき |
+| `story-telling-zh-tw` | 繁體中文（台湾向け） | 繁体字中国語で物語を構成するとき |
+| `story-telling-ja` | 日本語（日本の実務者向け） | 日本語で出来事を物語に構成するとき |
+
+各スキル群の5言語版は共通の手順・構造を持ち、各言語圏の自然な表現へ最適化しています。
 
 ## 出力される成果物
 
@@ -61,6 +75,7 @@ muse skills install ./event-storming-skill/skills/event-storming-ja --scope user
 
 # 日本語スキルのみグローバル(-g)インストール
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ja -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill story-telling-ja -g
 ```
 
 ### 3. Git による手動インストール（エージェント別フォルダ）

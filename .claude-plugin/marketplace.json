@@ -12,7 +12,7 @@
     {
       "name": "event-storming",
       "source": "./",
-      "description": "Text-based Event Storming for any software project, with English, Korean, Simplified Chinese, Traditional Chinese (Taiwan), and Japanese skills. Produces flow tables, issues, a feature list, an estimated domain directory layout, and a confirmed aggregate table.",
+      "description": "Text-based Event Storming and Cognitive Story Telling skills in English, Korean, Simplified Chinese, Traditional Chinese (Taiwan), and Japanese.",
       "version": "1.2.0",
       "author": {
         "name": "Jinhan Han (pathcraft - Path Creator)",

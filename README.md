@@ -6,15 +6,29 @@ A Claude plugin and open **Agent Skill** (`SKILL.md`) that runs a **text-based E
 
 ## Skills
 
+### 1. Event Storming (Text Edition)
+
 | Skill | Language / Style | Use when |
 |---|---|---|
-| `event-storming` | English | You describe your project in English |
-| `event-storming-ko` | Korean (한국어) | You describe your project in Korean |
-| `event-storming-zh` | Simplified Chinese (简体中文 · Mainland China dev style) | You describe your project in Simplified Chinese |
-| `event-storming-zh-tw` | Traditional Chinese (繁體中文 · Taiwan dev style) | You describe your project in Traditional Chinese |
-| `event-storming-ja` | Japanese (日本語 · Japanese dev style) | You describe your project in Japanese |
+| `event-storming` | English | You describe a software project in English |
+| `event-storming-ko` | Korean (한국어) | You describe a software project in Korean |
+| `event-storming-zh` | Simplified Chinese (简体中文 · Mainland China dev style) | You describe a software project in Simplified Chinese |
+| `event-storming-zh-tw` | Traditional Chinese (繁體中文 · Taiwan dev style) | You describe a software project in Traditional Chinese |
+| `event-storming-ja` | Japanese (日本語 · Japanese dev style) | You describe a software project in Japanese |
 
-All five skills follow the same 6-step procedure and produce the same tables, localized to each developer community's natural phrasing.
+### 2. Story Telling (Narrative Architect)
+
+Turns scattered real-world incidents into a cohesive Master Plot and finished narrative (tech essay, retrospective, pitch, or fiction) through a 5-phase interactive workflow using Story Grammar, Semantic Mismatch tagging, restrained cognitive writing rules (shallow somatic budget), and a cognitive design audit report.
+
+| Skill | Language / Style | Use when |
+|---|---|---|
+| `story-telling` | English | You want to structure incidents into a story in English |
+| `story-telling-ko` | Korean (한국어) | You want to structure incidents into a story in Korean |
+| `story-telling-zh` | Simplified Chinese (简体中文 · Mainland China style) | You want to structure incidents into a story in Simplified Chinese |
+| `story-telling-zh-tw` | Traditional Chinese (繁體中文 · Taiwan style) | You want to structure incidents into a story in Traditional Chinese |
+| `story-telling-ja` | Japanese (日本語 · Japanese style) | You want to structure incidents into a story in Japanese |
+
+All five language variants in each skill family follow the same structured workflow and output format, localized to each community's natural phrasing.
 
 ## What you get
 
@@ -66,12 +80,10 @@ git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 muse skills install ./event-storming-skill/skills/event-storming --scope user
 # or: muse skills import --from claude
 
-# Install only one language skill (add -g for global install)
+# Install only one skill (add -g for global install)
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming -g
-npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ko -g
-npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-zh -g
-npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-zh-tw -g
-npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill event-storming-ja -g
+npx skills add Jinhan-Han-Jeremy/event-storming-skill --skill story-telling -g
+# Replace with -ko, -zh, -zh-tw, or -ja for other languages
 ```
 
 ### 3. Manual Install with Git (by Agent Folder)

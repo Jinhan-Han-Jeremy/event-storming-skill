@@ -1,7 +1,7 @@
 {
   "name": "event-storming",
   "version": "1.2.0",
-  "description": "Text-based Event Storming for any software project. Fills information gaps with targeted questions, maps the business flow as tables, and surfaces missing pieces, rule conflicts, future risks, a required feature list, an estimated domain directory layout, and a confirmed aggregate table. Ships with English, Korean, Simplified Chinese, Traditional Chinese (Taiwan), and Japanese skills.",
+  "description": "Text-based Event Storming and Cognitive Story Telling skills for software projects and technical narratives. Ships in English, Korean, Simplified Chinese, Traditional Chinese (Taiwan), and Japanese.",
   "author": {
     "name": "Jinhan Han (pathcraft - Path Creator)",
     "email": "hanjinhan89@gmail.com",
@@ -18,6 +18,8 @@
     "software-architecture",
     "domain-modeling",
     "planning",
+    "story-telling",
+    "narrative-architecture",
     "korean",
     "chinese",
     "traditional-chinese",
