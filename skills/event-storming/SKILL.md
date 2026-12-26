@@ -297,3 +297,4 @@ If any item fails, fix it before output.
 6. The 3 questions to confirm first
 7. Estimated domain directory table (Step 5)
 8. Confirmed aggregate table (Step 5 wrap-up): output last
+- **File Output:** Save the final results (1–8) to `terminology-manual/event-storming.md` (create the folder/file if missing; update it with the latest result if it already exists). If file writing is unavailable, output the full result in chat.

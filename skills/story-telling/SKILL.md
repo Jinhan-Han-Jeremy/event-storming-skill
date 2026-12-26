@@ -87,6 +87,7 @@ Cross-analyze the finalized slices and Semantic Mismatch Table to output the fou
    - **Somatic Budget Check:** Total count used (target: ≤ 1–2), exact locations, shallow-level compliance, and zero duplicate sensory channels.
    - **Semantic Mismatch Mapping Check:** Cross-reference where and how each `#mismatch_type_tag` from Phase 2 was realized in the prose.
    - **Remaining Rules Check:** Verify conflict-first opening, dilemma trade-off, and ending margin (0 explicit moral/lesson sentences).
+3. **File Output:** Save the Phase 5 final deliverable (Master Plot summary, finished story text, and Cognitive Design Audit Report) to `terminology-manual/story-telling.md` (create the folder/file if missing; update it with the latest result if it already exists). If file writing is unavailable, output the full result in chat.
 
 # Start
 Now invite the user to freely share **several separate incidents and their background** as raw material for the story, and begin Phase 1.
