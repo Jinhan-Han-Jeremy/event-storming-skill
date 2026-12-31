@@ -4,7 +4,7 @@ description: "Use when the user describes a project and wants it analyzed with a
 license: MIT
 metadata:
   author: "Jinhan Han (pathcraft - Path Creator)"
-  version: "1.2.0"
+  version: "1.5.0"
   language: "en"
 ---
 
@@ -25,12 +25,12 @@ and finally build an **estimated domain directory table** to be used in actual d
 - Every example in this skill exists **only to show the notation** and has nothing to do with the input project. Do not reuse example names, structures, or content in the result; take content **only from the input**.
 
 ## Terms
-| Term used in this skill | Meaning | How to write it |
+| Term used in this skill | Meaning | Example |
 |---|---|---|
-| Event | Something that actually happened in the business | Past tense. "Order was placed" |
-| Action | The request that caused an event | Imperative. "Place order" |
+| Event | Something that actually happened in the business | "Order was placed" |
+| Action | The request that caused an event | "Place order" |
 | User type | The person or role performing an action | "Buyer", "Seller", "Inspector" |
-| Auto rule | A rule that automatically triggers the next action when an event happens | `When A happens → do B` |
+| Auto rule | A rule that automatically triggers the next action when an event happens | "Payment completed → Request shipment" |
 | Viewed info | Information a user checks before taking an action | "Cart screen", "Order history" |
 | External service | A service we connect to instead of building ourselves | Payment, shipping, identity verification, SMS |
 | Turning point | An event at which the flow moves into a clearly different stage | "Order was confirmed", "Item was shipped" |
@@ -39,8 +39,8 @@ and finally build an **estimated domain directory table** to be used in actual d
 | State | A stage a rule group passes through | "Draft", "Published", "Deleted" |
 | Business area | A business scope in which the same word always means the same thing | "Sales", "Delivery", "Settlement" |
 | Request | (Step 5) Something one side sends to another saying "please do this". The name for an action of the flow table when it crosses between domains | "Reserve this quantity" |
-| Response activity | (Step 5) What the receiving side does in reaction to a request | Check, change, request another domain, notify, reply |
-| Domain | (Step 5) A unit that groups similar responsibilities and becomes an actual development folder | Written as an English directory name |
+| Response activity | (Step 5) What the receiving side does in reaction to a request | "Check stock and create order" |
+| Domain | (Step 5) A unit that groups similar responsibilities and becomes an actual development folder | `order`, `delivery-slot` |
 
 ---
 
@@ -89,37 +89,36 @@ Before starting Event Storming, collect information with the questionnaire below
 
 ---
 
-## Step 2. Run Event Storming (10 sub-steps)
-Cover the questionnaire's **representative flows in depth** and **additional features lightly** (2-1, 2-2, and 2-5 only).
+## Step 2. Run Event Storming (9 sub-steps)
+Cover the questionnaire's **representative flows in depth** and **additional features lightly** (2-1, 2-2, and 2-4 only).
 Keep the order below, and satisfy each sub-step's **rule** before moving to the next.
 
 | Sub-step | What to do | Rule | Easy to miss |
 |---|---|---|---|
 | 2-1 Collect events | Write down events from the questionnaire, in no particular order | **30–60 events** in total. All in past tense | Events from internal staff and automated processing, not just users |
 | 2-2 Sort by time | Arrange events in order and separate the **normal flow** from **failure/alternative flows** | If one event has several names, **merge them into one** and record it in the issue table | Places where the flow breaks off midway |
-| 2-3 Mark problem spots | Record problems in the issue table as soon as you see them | Check four things: **term conflicts, unclear rules, work without an owner, money/legal risks** | Items left as "Unknown" in the questionnaire |
-| 2-4 Find turning points | Pick the events that change the stage of the flow and split it into sections | **3–7 turning points** | Whether each turning point has a failure/cancellation flow |
-| 2-5 Actions and user types | For each event, attach **who + which action** produced it | Every event must have either a user type or an auto rule attached | Actions whose permission is unclear |
-| 2-6 Auto rules | Attach rules in which an event automatically triggers the next action | Fixed format: `When A happens → do B` / with a condition: `When A happens and [condition] → do B` | Events with no next action |
-| 2-7 Viewed info | Attach the information a person checks before acting | **At least 1** per action performed by a person | Information needed for a decision but not shown |
-| 2-8 External services | Mark actions and events that touch an external service | For each connection point, write **what is sent and what is received** | No response, or an unexpected result |
-| 2-9 Rule groups | Group into units that receive actions and produce events | For each group, write **at least 1 guaranteed rule** and a **state list**. If no guaranteed rule can be written, it is not a group: merge it into another group or turn it into viewed info | One rule kept jointly by several groups |
-| 2-10 Split business areas | Split rule groups into business areas | Draw a boundary only when **at least one** of three criteria applies: ① a turning point ② a word changes meaning ③ the main user type changes | The same word used with different meanings in different areas |
+| 2-3 Find turning points | Pick the events that change the stage of the flow and split it into sections | **3–7 turning points** | Whether each turning point has a failure/cancellation flow |
+| 2-4 Actions and user types | For each event, attach **who + which action** produced it | Every event must have either a user type or an auto rule attached | Actions whose permission is unclear |
+| 2-5 Auto rules | Attach rules in which an event automatically triggers the next action | Fixed format: `When A happens → do B` / with a condition: `When A happens and [condition] → do B` | Events with no next action |
+| 2-6 Viewed info | Attach the information a person checks before acting | **At least 1** per action performed by a person | Information needed for a decision but not shown |
+| 2-7 External services | Mark actions and events that touch an external service | For each connection point, write **what is sent and what is received** | No response, or an unexpected result |
+| 2-8 Rule groups | Group into units that receive actions and produce events | For each group, write **at least 1 guaranteed rule** and a **state list**. If no guaranteed rule can be written, it is not a group: merge it into another group or turn it into viewed info | One rule kept jointly by several groups |
+| 2-9 Split business areas | Split rule groups into business areas | Draw a boundary only when **at least one** of three criteria applies: ① a turning point ② a word changes meaning ③ the main user type changes | The same word used with different meanings in different areas |
 
-### Flow Table (results of 2-1 to 2-8)
+### Flow Table (results of 2-1 to 2-7)
 | Section | Flow | User type | Action | Event | Auto rule | Viewed info | External service |
 |---|---|---|---|---|---|---|---|
 
-- **Section**: The sections split in 2-4. Mark turning-point events with ★.
+- **Section**: The sections split in 2-3. Mark turning-point events with ★.
 - **Flow**: `Normal` / `Failure/Alternative` / `Additional feature`
 - Leave cells empty when nothing applies.
 - If there are more than 40 events, **split the table by section**.
 
-### Rule Group Table (result of 2-9)
+### Rule Group Table (result of 2-8)
 | Rule group | Actions received | Events produced | Guaranteed rules | States |
 |---|---|---|---|---|
 
-### Business Area Table (result of 2-10)
+### Business Area Table (result of 2-9)
 | Business area | Rule groups included | Split criteria (①②③) | Events announced to other areas |
 |---|---|---|---|
 
@@ -127,7 +126,7 @@ Keep the order below, and satisfy each sub-step's **rule** before moving to the 
 
 ## Step 3. Find Issues (the core of this skill)
 Perform all four checks **in order**. Each check looks from a different angle, so skip none of them.
-Also review the issues recorded in 2-3 and the "Easy to miss" column of every sub-step table.
+Also review the "Easy to miss" column of every sub-step table along with **term conflicts, unclear rules, work without an owner, and money/legal risks**.
 
 ### 3-1. Event Check (when a single event goes wrong)
 Ask these for every event in the representative flows.
@@ -190,6 +189,19 @@ Prefix the impact with a grade:
 - Merge issues with the same cause into one, and list every step in the Step column (e.g., `3-1, 3-2`).
 - Below the issue table, write the **count per category** on one line. For a category with 0 issues, review the flow once more from that category's angle; if still none, write "Checked, none".
 
+### Failure & Error Mitigation Table (ref: Issue Table + Self-Added Analysis)
+Pull in every item from the issue table that can cause system errors, outages, or security incidents, and add plausible failure cases for this project from the 3 angles below:
+- **① External incidents:** External API outages, timeouts, 5xx, schema changes, lost/delayed/duplicate/out-of-order webhooks, network partitions, DB/cache/queue/storage failures
+- **② Client misuse & abuse:** Rapid retries/duplicate requests, tampered parameters (price/quantity/state/ID), unauthorized access/privilege bypass, bots/spam/traffic floods (DoS), malformed/oversized uploads, injection attempts
+- **③ General errors & data failures:** Concurrency races (overselling/double-deduction), partial-failure inconsistency, missed deadlines/batch jobs, timezone/currency/encoding/boundary bugs
+
+**Rules:** Exclude generic filler unrelated to this project and include only realistic scenarios. Sort by impact grade (`[High]`→`[Low]`); when one failure has multiple mitigations, split across rows and leave the first 4 cells blank from row 2 onward. Write concrete **prevent/detect/recover** engineering actions and exact technical/architectural/security keywords (exempt from the [Terms] restriction).
+
+| Category | Source | Failure / error scenario | Impact | Required engineering mitigations | Required design concepts |
+|---|---|---|---|---|---|
+| `External incident` / `Client misuse & abuse` / `General failure` | `Issue table (summary)` or `Self-added` | Specific incident and when it occurs | `[High]`/`[Medium]`/`[Low]` + symptom | Concrete prevent/detect/recover action | Core technical/security concepts needed |
+| | | | | Additional mitigation (omit row if none) | Core concepts for it (blank if none) |
+
 ---
 
 ## Step 4. Organize Required Features
@@ -247,16 +259,17 @@ Based on the results of Steps 2–4 (flow table, rule group table, business area
 - If the same term means different things in different business areas, give it different English names.
 
 ### Estimated Domain Directory Table
-The row below is a placeholder showing what goes into each cell. The actual table has one row per domain of the input project.
+The rows below are placeholders showing what goes into each cell. **When a domain has multiple requests or items, split them across multiple rows and leave `Directory path` and `Domain (input term)` blank from the second row onward. Leave any non-applicable cell blank.**
 
 | Directory path | Domain (input term) | Requests received | Response activities (what it does on receiving a request) | What it knows | Guaranteed rules | Collaborating domains |
 |---|---|---|---|---|---|---|
-| `<business-area>/<domain>` or `<domain>` | The term used in the input | Every request this domain receives (in the sender's intent) | For each request: check, change, request another domain, notify, or reply | Information needed for its response activities | Every rule this domain keeps from breaking | Directory paths of domains it exchanges requests with |
+| `<business-area>/<domain>` or `<domain>` | The term used in the input | First request (in the sender's intent) | Check, change, request another domain, notify, or reply | Info needed (blank if none) | Rule enforced (blank if none) | Collaborating domain path (blank if none) |
+| | | Second request (add rows as needed) | Response activity for this request | Info needed (blank if none) | Rule enforced (blank if none) | Collaborating domain path (blank if none) |
 
 - Prefix cells without a basis in the input with `(Assumption)`.
 - Below the table, write one line each: domains that differ from the rule groups and why, and places where two domains jointly keep the same rule (if any).
 
-### Confirmed Aggregate Table (ref: 2-9 rule groups, 3-2 states, Step 4 features, Step 5 domains)
+### Confirmed Aggregate Table (ref: 2-8 rule groups, 3-2 states, Step 4 features, Step 5 domains)
 - **Inclusion filter**: Create an aggregate only if ① it receives a state-changing command in the flow table, ② it enforces at least 1 invariant (guaranteed rule) on its own, and ③ it is grounded in earlier tables (rule groups/domains). Exclude read-only views, notifications, logs, and external services.
 - **Causality & boundary rules**: Own only data and resources sharing the root's lifecycle and single-transaction consistency; reference other aggregates by ID only and connect state changes via events. If `Commands received → Events emitted` breaks causality in the flow table, merge or split boundaries.
 - If a cell has no relevant or only weakly related information, do not force it—write `-`.
@@ -268,23 +281,14 @@ The row below is a placeholder showing what goes into each cell. The actual tabl
 ---
 
 ## Step 6. Self-Check Before Output
-- [ ] There are 30–60 events, all in past tense (if out of range, the reason is recorded in the issue table)
-- [ ] There are 3–7 turning points
-- [ ] Every event has a user type or an auto rule attached
-- [ ] Every auto rule follows the `When A happens → do B` format
-- [ ] Every action performed by a person has viewed info
-- [ ] Every rule group has guaranteed rules and a state list
-- [ ] Every business area has its split criteria (①②③) written
 - [ ] All of 3-1 to 3-4 were performed
-- [ ] Every `?` in the state tables is in the issue table
-- [ ] Every "Unknown" item from the questionnaire is in the issue table
-- [ ] Every person-performed action, viewed info, and auto rule in the flow table, and every additional feature from the questionnaire, appears in the feature table as `Existing`
-- [ ] Every issue is a basis in the feature table or listed under "Decisions that are not features"
+- [ ] Every `?` in the state tables and every "Unknown" item from the questionnaire is in the issue table
+- [ ] Every Step 4 source appears in the feature table as `Existing`, and every issue is a feature basis or listed under "Decisions that are not features"
 - [ ] Every representative-flow action in the flow table appears in some domain's "Requests received"
-- [ ] Directory names follow the naming rules (lowercase English singular, kebab-case, no forbidden names, at most 2 levels)
-- [ ] Every aggregate has invariants, state-changing commands, and prior-step evidence; weak cells use `-`; other aggregates are referenced by ID only
+- [ ] Directory names follow the Step 5 naming rules
+- [ ] Aggregates follow the Step 5 inclusion filter, causality, and `-` cell rules
 - [ ] No names or content from the examples leaked into the result
-- [ ] Apart from directory and aggregate tables, only the words defined in [Terms] were used, without jargon
+- [ ] Apart from directory, aggregate, and failure mitigation tables, only the words defined in [Terms] were used, without jargon
 
 If any item fails, fix it before output.
 
@@ -292,7 +296,7 @@ If any item fails, fix it before output.
 1. Questionnaire table (Step 1)
 2. Flow table, rule group table, business area table (Step 2)
 3. State tables (3-2)
-4. Issue table (Step 3): sorted by impact grade, with the count per category below it
+4. Issue table and failure & error mitigation table (Step 3): sorted by impact grade, with the count per category below the issue table
 5. Required feature table and decisions that are not features (Step 4)
 6. The 3 questions to confirm first
 7. Estimated domain directory table (Step 5)

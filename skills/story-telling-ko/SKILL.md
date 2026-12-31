@@ -4,7 +4,7 @@ description: "흩어진 여러 사건과 배경을 인지심리학의 이야기 
 license: MIT
 metadata:
   author: "Jinhan Han (pathcraft - Path Creator)"
-  version: "1.2.0"
+  version: "1.5.0"
   language: "ko"
 ---
 

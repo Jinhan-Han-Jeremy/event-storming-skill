@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Plugins by pathcraft - Path Creator.",
-    "version": "1.2.0"
+    "version": "1.5.0"
   },
   "plugins": [
     {
       "name": "event-storming",
       "source": "./",
-      "description": "Text-based Event Storming and Cognitive Story Telling skills in English, Korean, Simplified Chinese, Traditional Chinese (Taiwan), and Japanese.",
-      "version": "1.2.0",
+      "description": "Universal AI skills for text-based Event Storming (saving to terminology-manual/event-storming.md) and Cognitive Story Telling across Claude, Gemini, GPT, Meta AI (Muse), and Grok in 5 languages.",
+      "version": "1.5.0",
       "author": {
         "name": "Jinhan Han (pathcraft - Path Creator)",
         "email": "hanjinhan89@gmail.com"

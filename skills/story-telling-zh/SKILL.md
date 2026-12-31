@@ -4,7 +4,7 @@ description: "当用户提供多段零散的真实经历或事件，希望结合
 license: MIT
 metadata:
   author: "Jinhan Han (pathcraft - Path Creator)"
-  version: "1.2.0"
+  version: "1.5.0"
   language: "zh-CN"
 ---
 

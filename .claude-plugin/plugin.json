@@ -1,7 +1,7 @@
 {
   "name": "event-storming",
-  "version": "1.2.0",
-  "description": "Text-based Event Storming and Cognitive Story Telling skills for software projects and technical narratives. Ships in English, Korean, Simplified Chinese, Traditional Chinese (Taiwan), and Japanese.",
+  "version": "1.5.0",
+  "description": "Universal AI plugin and open Agent Skills (SKILL.md) for text-based Event Storming (with Failure & Error Mitigation Table, Domain Directory, Confirmed Aggregates, and automatic terminology-manual/event-storming.md output) and Cognitive Story Telling. Works across Claude, Gemini, GPT, Meta AI (Muse), Grok, and more in 5 languages.",
   "author": {
     "name": "Jinhan Han (pathcraft - Path Creator)",
     "email": "hanjinhan89@gmail.com",

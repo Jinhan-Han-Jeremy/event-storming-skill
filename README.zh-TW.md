@@ -1,8 +1,8 @@
-# Event Storming（事件風暴 · 文字版）
+# Event Storming & Story Telling — 通用 AI 技能集 (`v1.5.0`)
 
 [English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh.md) | **繁體中文（台灣）** | [日本語](README.ja.md)
 
-這是一套適用於 **Claude** 與開放 **Agent Skill (`SKILL.md`)** 生態的**文字版事件風暴**技能，可在 **Claude、GPT（Codex / ChatGPT）、Gemini、Meta Muse** 中通用。不用畫便利貼圖，AI 會先用問卷補齊缺少的資訊，依時間順序整理業務流程，系統性地揪出遺漏、規則衝突與未來風險，最後產出可直接銜接開發的必要功能表、預估領域目錄表與聚合確認表。
+這是一套適用於 **Claude、Gemini、GPT（Codex / ChatGPT）、Meta AI（Muse）、Grok 等所有主流 AI** 的通用外掛與開放 **Agent Skill (`SKILL.md`)** 技能集。不用畫便利貼圖，AI 會補齊缺少的資訊、依時間順序整理業務流程、找出遺漏與衝突、補上故障應對方案與設計概念，產出必要功能表、預估領域目錄表與聚合確認表，並**自動建立或更新 `terminology-manual/event-storming.md`**（認知敘事輸出至 `terminology-manual/story-telling.md`）。
 
 ## 包含的技能
 
@@ -36,11 +36,12 @@
 2. **流程整理表**：依時間順序串起事件、操作行為、使用者角色、自動規則、檢視資訊與外部服務。
 3. **規則群組表 / 業務領域表**：盤點守護規則的單位與領域切分基準。
 4. **狀態表**：檢查每個狀態對各操作的允許/禁止關係，所有 `?` 一律列入問題表。
-5. **問題表**：以 `[高]` / `[中]` / `[低]` 分級整理遺漏、衝突、模糊與未來風險，並附上確認問題。
+5. **問題表 & 故障·錯誤應對表**：以 `[高]`/`[中]`/`[低]` 分級整理遺漏、衝突、模糊與未來風險，並針對外部事件、用戶端誤用/濫用與一般故障提供可實作的開發應對方案與設計所需概念。
 6. **必要功能表**：區分 `既有` 與 `新增` 功能，以及須先定案的非功能決策事項。
 7. **最優先需要確認的 3 個問題**。
-8. **預估領域目錄表**：英文目錄名稱、接收請求、回應動作、持有資訊、守護規則與協作領域。
-9. **聚合確認表**：僅保留具備狀態變更命令、不變條件與前步依據的聚合，整理命令、事件、規則、需求、資料與資源。
+8. **預估領域目錄表**：以多列展開英文目錄名稱、接收請求、回應動作、持有資訊、守護規則與協作領域。
+9. **聚合確認表**：僅保留具備狀態變更命令、不變條件與前步依據的聚合，整理命令、事件、規則、需求、資料與擁有資源。
+10. **自動輸出 Markdown 檔案**：支援寫檔的環境會自動建立或更新 **`terminology-manual/event-storming.md`**（敘事技能輸出至 **`terminology-manual/story-telling.md`**）；網頁聊天介面則直接於對話中完整輸出。
 
 ## 安裝方式
 
@@ -68,6 +69,9 @@ npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent claude-code
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent codex
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent gemini-cli
 
+# Gemini CLI 原生擴充安裝
+gemini extensions install https://github.com/Jinhan-Han-Jeremy/event-storming-skill
+
 # Meta Muse（Muse Code CLI）— 本機安裝或從 Claude/Codex 匯入
 git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 muse skills install ./event-storming-skill/skills/event-storming-zh-tw --scope user
@@ -93,14 +97,41 @@ git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 | **Gemini (Gemini CLI)** | `.gemini/skills/`（或 `.agents/skills/`） | `~/.gemini/skills/`（或 `~/.agents/skills/`） |
 | **Meta Muse (Muse Code)** | `.agents/skills/`（或 `.claude/skills/`） | `~/.config/muse/skills/`（或 `~/.agents/skills/`） |
 
-### 4. 網頁聊天介面（Claude.ai、ChatGPT、Gemini、Meta Muse）
+### 4. 網頁聊天介面（Claude.ai、Gemini、ChatGPT、Meta AI / Muse、Grok）
 
-不裝 CLI 也能直接使用 `skills/event-storming-zh-tw/SKILL.md`：
+不裝 CLI 也能直接使用 `skills/event-storming-zh-tw/SKILL.md`（或其他語言 / `story-telling*`）：
 
 - **Claude.ai：** 建立 **Project**，將 `SKILL.md` 上傳至 Project Knowledge 或貼入專案指示。
-- **ChatGPT (GPT)：** 在 **Custom GPT** 或 **Project** 指令貼上 `SKILL.md`，或在對話中附加檔案。
 - **Gemini：** 建立 **Gem** 並將 `SKILL.md` 貼入指令（或直接在對話中附上檔案）。
-- **Meta Muse：** 在 Muse 聊天視窗貼上 `SKILL.md` 內容並提示：*「請記住這項技能，之後我要求事件風暴分析時就依此執行。」*
+- **ChatGPT (GPT)：** 在 **Custom GPT** 或 **Project** 指令貼上 `SKILL.md`，或在對話中附加檔案。
+- **Meta AI (Muse)：** 在 Muse 聊天視窗貼上 `SKILL.md` 內容並提示：*「請記住這項技能，之後我要求事件風暴分析時就依此執行。」*
+- **Grok：** 在對話中附加 `SKILL.md`，或貼入自訂指令／專案指示中。
+
+## 更新方式
+
+已安裝的使用者可直接在 AI 對話輸入 **`event path update`**（或 `/event-path-update`）觸發內建更新技能，或依工具執行以下指令：
+
+- **Claude Code（外掛）：**
+  ```text
+  /plugin marketplace update pathcraft
+  /plugin update event-storming@pathcraft
+  ```
+  *（或在 Claude Code 內執行 `/event-storming:update`）*
+- **`npx skills` CLI（Claude Code、Codex/GPT、Gemini CLI 等）：**
+  ```bash
+  npx skills add Jinhan-Han-Jeremy/event-storming-skill -g
+  ```
+- **Gemini CLI（原生擴充）：**
+  ```bash
+  gemini extensions update event-storming
+  ```
+- **Meta Muse（Muse Code CLI）：**
+  ```bash
+  git -C event-storming-skill pull
+  muse skills install ./event-storming-skill/skills/event-storming-zh-tw --scope user
+  ```
+- **Git / 連結目錄：** 在複製的 `event-storming-skill` 資料夾執行 `git pull`。
+- **網頁 AI（Claude.ai、Gemini、ChatGPT、Meta AI、Grok）：** 從 GitHub 下載最新 `SKILL.md` 覆蓋即可。
 
 ## 使用範例
 

@@ -1,8 +1,8 @@
-# Event Storming（イベントストーミング・テキスト版）
+# Event Storming & Story Telling — 汎用 AI スキル集 (`v1.5.0`)
 
 [English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh.md) | [繁體中文（台灣）](README.zh-TW.md) | **日本語**
 
-**Claude** プラグインおよびオープンな **Agent Skill (`SKILL.md`)** として使える**テキスト版イベントストーミング**スキルです。**Claude・GPT（Codex / ChatGPT）・Gemini・Meta Muse** のすべてで利用できます。付箋で図を描く代わりに、AI が不足情報をヒアリングで補完し、業務上の出来事を時系列に整理したうえで、仕様の抜け漏れ・ルール矛盾・将来リスクを体系的に抽出します。最後には実開発でそのまま使える推定ドメインディレクトリ表と確定アグリゲート表まで出力します。
+**Claude・Gemini・GPT（Codex / ChatGPT）・Meta AI（Muse）・Grok など主要な AI 全般で使える**汎用プラグイン兼オープンな **Agent Skill (`SKILL.md`)** スキル集です。付箋図の代わりに不足情報をヒアリングし、業務フロー・課題・障害対策・必要機能・推定ドメインディレクトリ・確定アグリゲート表まで体系的に出力したうえで、**`terminology-manual/event-storming.md` を自動作成・更新**します（ストーリーテリングは `terminology-manual/story-telling.md`）。
 
 ## 収録スキル
 
@@ -36,11 +36,12 @@
 2. **フロー整理表**：時系列の出来事・アクション・ユーザー種別・自動ルール・参照情報・外部サービスを整理。
 3. **ルール群表 / 業務領域表**：ルールを守る単位と業務領域の分割基準を整理。
 4. **状態表**：各状態で許可・禁止されるアクションを点検し、不明点 `?` はすべて課題表へ起票。
-5. **課題表**：漏れ・矛盾・曖昧・将来リスクを `[高]` / `[中]` / `[低]` で重要度付けし、確認質問を添付。
+5. **課題表 & 障害・エラー対応表**：漏れ・矛盾・曖昧・将来リスクを `[高]`/`[中]`/`[低]` で重要度付けし、外部事象・クライアント誤用/悪用・一般障害に対する**開発面の対策と設計に必要な概念**を整理。
 6. **必要機能表**：`既存` と `新規` の機能一覧、および先に方針決定が必要な「機能以外の決定事項」。
 7. **最優先で確認すべき質問 3 つ**。
-8. **推定ドメインディレクトリ表**：英語ディレクトリ名、受けるリクエスト、応答処理、保有情報、守るべきルール、連携ドメイン。
+8. **推定ドメインディレクトリ表**：ドメインごとに複数行で英語ディレクトリ名、受けるリクエスト、応答処理、保有情報、守るべきルール、連携ドメインを整理。
 9. **確定アグリゲート表**：状態変更コマンド・不変条件・前ステップ根拠が揃うアグリゲートだけを厳選し、コマンド・イベント・ルール・要件・データ・リソースを整理。
+10. **Markdown ファイル自動保存**：ファイル書き込み可能な環境では **`terminology-manual/event-storming.md`**（ストーリーテリングは **`terminology-manual/story-telling.md`**）を自動作成・更新し、Web チャットでは全文を直接出力。
 
 ## インストール方法
 
@@ -68,6 +69,9 @@ npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent claude-code
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent codex
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent gemini-cli
 
+# Gemini CLI ネイティブ拡張としてインストール
+gemini extensions install https://github.com/Jinhan-Han-Jeremy/event-storming-skill
+
 # Meta Muse（Muse Code CLI）— ローカル導入、または Claude/Codex から取り込み
 git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 muse skills install ./event-storming-skill/skills/event-storming-ja --scope user
@@ -93,14 +97,41 @@ git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 | **Gemini (Gemini CLI)** | `.gemini/skills/`（または `.agents/skills/`） | `~/.gemini/skills/`（または `~/.agents/skills/`） |
 | **Meta Muse (Muse Code)** | `.agents/skills/`（または `.claude/skills/`） | `~/.config/muse/skills/`（または `~/.agents/skills/`） |
 
-### 4. Web チャット（Claude.ai・ChatGPT・Gemini・Meta Muse）
+### 4. Web チャット（Claude.ai・Gemini・ChatGPT・Meta AI / Muse・Grok）
 
-CLI なしでも `skills/event-storming-ja/SKILL.md` を読み込んで使えます。
+CLI なしでも `skills/event-storming-ja/SKILL.md`（または他言語 / `story-telling*`）を読み込んで使えます。
 
 - **Claude.ai：** **Project** を作成し、`SKILL.md` を Project Knowledge にアップロード、またはプロジェクト指示に貼り付けます。
-- **ChatGPT (GPT)：** **Custom GPT** または **Project** の指示欄に `SKILL.md` を貼り付けるか、チャットに添付します。
 - **Gemini：** **Gem** を作成して指示欄に `SKILL.md` を貼り付けるか、チャットに添付します。
-- **Meta Muse：** Muse チャットに `SKILL.md` を貼り付け、*「このスキルを記憶し、イベントストーミングを依頼したときに使って」*と指示します。
+- **ChatGPT (GPT)：** **Custom GPT** または **Project** の指示欄に `SKILL.md` を貼り付けるか、チャットに添付します。
+- **Meta AI (Muse)：** Muse チャットに `SKILL.md` を貼り付け、*「このスキルを記憶し、イベントストーミングを依頼したときに使って」*と指示します。
+- **Grok：** チャットに `SKILL.md` を添付するか、カスタム指示／プロジェクト指示に貼り付けます。
+
+## アップデート方法
+
+すでに導入済みの方は、AI チャットで **`event path update`**（または `/event-path-update`）と入力して内蔵アップデートスキルを実行するか、以下のツール別コマンドで最新版へ更新できます。
+
+- **Claude Code（プラグイン）：**
+  ```text
+  /plugin marketplace update pathcraft
+  /plugin update event-storming@pathcraft
+  ```
+  *（または Claude Code 内で `/event-storming:update` を実行）*
+- **`npx skills` CLI（Claude Code・Codex/GPT・Gemini CLI など）：**
+  ```bash
+  npx skills add Jinhan-Han-Jeremy/event-storming-skill -g
+  ```
+- **Gemini CLI（ネイティブ拡張）：**
+  ```bash
+  gemini extensions update event-storming
+  ```
+- **Meta Muse（Muse Code CLI）：**
+  ```bash
+  git -C event-storming-skill pull
+  muse skills install ./event-storming-skill/skills/event-storming-ja --scope user
+  ```
+- **Git / シンボリックリンク：** クローン先の `event-storming-skill` フォルダで `git pull` を実行。
+- **Web チャット（Claude.ai・Gemini・ChatGPT・Meta AI・Grok）：** GitHub から最新の `SKILL.md` を取得して差し替え。
 
 ## 使い方
 

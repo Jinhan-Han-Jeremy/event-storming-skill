@@ -4,7 +4,7 @@ description: "点在する複数の現実の出来事や背景を、認知心理
 license: MIT
 metadata:
   author: "Jinhan Han (pathcraft - Path Creator)"
-  version: "1.2.0"
+  version: "1.5.0"
   language: "ja"
 ---
 

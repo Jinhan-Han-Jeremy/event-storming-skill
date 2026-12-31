@@ -4,7 +4,7 @@ description: "Use when the user provides multiple scattered real-world incidents
 license: MIT
 metadata:
   author: "Jinhan Han (pathcraft - Path Creator)"
-  version: "1.2.0"
+  version: "1.5.0"
   language: "en"
 ---
 

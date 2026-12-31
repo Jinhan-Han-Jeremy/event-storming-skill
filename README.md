@@ -1,8 +1,8 @@
-# Event Storming for Claude
+# Event Storming & Story Telling — Universal AI Skills (`v1.5.0`)
 
 **English** | [한국어](README.ko.md) | [简体中文](README.zh.md) | [繁體中文（台灣）](README.zh-TW.md) | [日本語](README.ja.md)
 
-A Claude plugin and open **Agent Skill** (`SKILL.md`) that runs a **text-based Event Storming** session on any software project you describe—compatible with **Claude**, **GPT (Codex / ChatGPT)**, **Gemini**, and **Meta Muse**. Instead of drawing sticky-note diagrams, the AI asks for the information that is missing, lays out what happens in your business in time order, and then systematically hunts for gaps, conflicting rules, and risks that will hurt you later. The result is a set of tables you can hand straight to a planning or development team, ending with an estimated domain directory layout and a confirmed aggregate table.
+A universal AI plugin and open **Agent Skill** (`SKILL.md`) suite built to work across **all major AI assistants — Claude, Gemini, GPT (Codex / ChatGPT), Meta AI (Muse), Grok, and more**. Instead of drawing sticky-note diagrams, the AI asks for missing project information, maps business flows in time order, surfaces gaps, rule conflicts, failure/error mitigations, required features, an estimated domain directory layout, and a confirmed aggregate table—and **automatically creates or updates `terminology-manual/event-storming.md`** (`terminology-manual/story-telling.md` for Story Telling).
 
 ## Skills
 
@@ -36,11 +36,12 @@ All five language variants in each skill family follow the same structured workf
 2. **Flow table** – every event in time order, with the action, user type, auto rule, viewed info, and external service behind it.
 3. **Rule group and business area tables** – the units that guard your business rules, and where to draw boundaries.
 4. **State tables** – which actions are allowed in which states, with every unknown raised as an issue.
-5. **Issue table** – missing pieces, conflicts, ambiguities, and future risks, graded `[High]` / `[Medium]` / `[Low]`, each with a short confirmation question.
+5. **Issue table & Failure/Error Mitigation table** – missing pieces, conflicts, ambiguities, and future risks graded `[High]`/`[Medium]`/`[Low]`, followed by concrete engineering mitigations and required design concepts for external incidents, client misuse/abuse, and general/data failures.
 6. **Required feature table** – existing features versus newly required ones, plus policy decisions that must be made first.
 7. **Top 3 questions** to confirm before anything else.
-8. **Estimated domain directory table** – English directory names, the requests each domain receives, the rules it keeps, and who it collaborates with.
+8. **Estimated domain directory table** – multi-row per domain with English directory names, requests received, response activities, data held, rules kept, and collaborating domains.
 9. **Confirmed aggregate table** – only aggregates backed by state-changing commands, invariants, and prior steps, with commands, emitted events, rules, requirements, data, and owned resources.
+10. **Automatic Markdown file output** – saves or updates **`terminology-manual/event-storming.md`** (and **`terminology-manual/story-telling.md`** for Story Telling) automatically in file-enabled environments, or outputs everything in chat on web apps.
 
 ## Installation
 
@@ -75,6 +76,9 @@ npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent claude-code
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent codex
 npx skills add Jinhan-Han-Jeremy/event-storming-skill --agent gemini-cli
 
+# Gemini CLI native extension install
+gemini extensions install https://github.com/Jinhan-Han-Jeremy/event-storming-skill
+
 # Meta Muse (Muse Code CLI) — install locally or import from Claude/Codex
 git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 muse skills install ./event-storming-skill/skills/event-storming --scope user
@@ -101,14 +105,42 @@ git clone https://github.com/Jinhan-Han-Jeremy/event-storming-skill.git
 | **Gemini (Gemini CLI)** | `.gemini/skills/` (or `.agents/skills/`) | `~/.gemini/skills/` (or `~/.agents/skills/`) |
 | **Meta Muse (Muse Code)** | `.agents/skills/` (or `.claude/skills/`) | `~/.config/muse/skills/` (or `~/.agents/skills/`) |
 
-### 4. Web Chat Apps (Claude.ai, ChatGPT, Gemini, Meta Muse)
+### 4. Web Chat Apps (Claude.ai, Gemini, ChatGPT, Meta AI / Muse, Grok)
 
-You can also use the skills without any CLI by loading `skills/event-storming/SKILL.md` (or the `-ko`, `-zh`, `-zh-tw`, `-ja` version):
+You can also use the skills on any web AI without a CLI by loading `skills/event-storming/SKILL.md` (or `-ko`, `-zh`, `-zh-tw`, `-ja`, or `story-telling*`):
 
-- **Claude.ai:** Create a **Project** and upload `SKILL.md` to Project Knowledge (or paste it into Project Instructions).
-- **ChatGPT (GPT):** Create a **Custom GPT** or **Project**, paste `SKILL.md` into Instructions, or attach it to a chat.
+- **Claude.ai:** Create a **Project** and upload `SKILL.md` to Project Knowledge (or paste into Project Instructions).
 - **Gemini:** Create a **Gem** and paste `SKILL.md` into the Gem instructions (or attach it in chat).
-- **Meta Muse:** Paste `SKILL.md` into a Muse chat and tell it: *"Remember this skill and use it whenever I ask for Event Storming."*
+- **ChatGPT (GPT):** Create a **Custom GPT** or **Project**, paste `SKILL.md` into Instructions, or attach it to a chat.
+- **Meta AI (Muse):** Paste `SKILL.md` into a Muse chat and tell it: *"Remember this skill and use it whenever I ask for Event Storming."*
+- **Grok:** Attach `SKILL.md` in a chat or paste it into Custom Instructions / Project instructions.
+
+## Updating
+
+Already installed? Type **`event path update`** (or `/event-path-update`) in any supported AI to trigger the built-in update skill, or run the command for your tool directly:
+
+- **Claude Code (plugin):**
+  ```text
+  /plugin marketplace update pathcraft
+  /plugin update event-storming@pathcraft
+  ```
+  *(Or run `/event-storming:update` inside Claude Code for guided update steps.)*
+- **`npx skills` CLI (Claude Code, Codex/GPT, Gemini CLI, etc.):**
+  ```bash
+  npx skills add Jinhan-Han-Jeremy/event-storming-skill -g
+  ```
+  *(Omit `-g` to update project-local `.agents/skills/`.)*
+- **Gemini CLI (native extension):**
+  ```bash
+  gemini extensions update event-storming
+  ```
+- **Meta Muse (Muse Code CLI):**
+  ```bash
+  git -C event-storming-skill pull
+  muse skills install ./event-storming-skill/skills/event-storming --scope user
+  ```
+- **Git / Junction / Symlink:** Run `git pull` inside your cloned `event-storming-skill` folder.
+- **Web AI chats (Claude.ai, Gemini, ChatGPT, Meta AI, Grok):** Replace the uploaded `SKILL.md` with the latest file from GitHub.
 
 ## Usage
 
@@ -119,8 +151,8 @@ Run an event storming session on my project: a marketplace where local bakers
 sell same-day bread to nearby customers, with pickup or courier delivery.
 ```
 
-- **CLI agents (Claude Code, Codex, Gemini CLI, Muse Code):** The skill triggers automatically from your prompt, or you can invoke it explicitly (e.g., `/event-storming` or "use the event-storming skill").
-- **Web chats (Claude.ai, ChatGPT, Gemini, Meta Muse):** Send your project description directly after attaching or configuring `SKILL.md`.
+- **CLI agents (Claude Code, Codex, Gemini CLI, Muse Code):** The skill triggers automatically from your prompt (or invoke `/event-storming`). When finished, it **creates or updates `terminology-manual/event-storming.md`** (`terminology-manual/story-telling.md` for Story Telling).
+- **Web chats (Claude.ai, Gemini, ChatGPT, Meta AI, Grok):** Send your project description after attaching or configuring `SKILL.md`—the full output is printed directly in chat.
 - The AI fills in what it already knows, asks only the missing questions in one batch, and then produces all 9 outputs in order. Reply `"just go ahead"` to proceed with clearly marked `(Assumption)` values.
 
 ## Privacy
